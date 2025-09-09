@@ -1,8 +1,20 @@
 """@@@TODO."""
+
 from bs4 import BeautifulSoup
+import requests
 
 
-def download():
+# function to extract html document from given url
+def getHTMLdocument(url):
+    # request for HTML document of given url
+    response = requests.get(url)
+
+    # response will be provided in JSON format
+    return response.text
+
+
+def download(html):
     """@@@TODO. I'm a docstring."""
-    soup = BeautifulSoup("<tag1>Some<tag2/>bad<tag3>XML", "xml")
+    soup = BeautifulSoup(html, 'html.parser')
+    return [tag.text for tag in soup.find_all('b') if len(tag.find_all()) == 0][1:]
     ...

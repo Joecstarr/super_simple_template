@@ -10,7 +10,7 @@
             "type": "debugpy",
             "request": "launch",
             "module": "sentences",
-            "args":["@@@TODO","@@@TODO"]
+            "args":["--sentence-count","5"]
         }
     ]
 }
